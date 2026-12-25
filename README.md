@@ -7,7 +7,7 @@
 
 # Custos Fallback
 
-[![Test](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/test.yml/badge.svg)](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/test.yml)
+[![CI](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/ci.yml/badge.svg)](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/ci.yml)
 
 Gives a request nobody answers a helpful reply instead of silence.
 
@@ -36,7 +36,7 @@ pip install -e ".[test]"
 python -m pytest test --ignore=test/end2end
 ```
 
-Pull requests are tested on every change ([workflow](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/test.yml)).
+Pull requests are tested on every change ([workflow](https://github.com/thalovant/thalovant-skill-custos-fallback/actions/workflows/ci.yml)).
 
 ## Licence
 
