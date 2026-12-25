@@ -1,20 +1,18 @@
 name: Release
 
 # This repository is public, and GitHub does not let a public repository call a
-# private reusable workflow, so the shared job cannot be referenced from here.
-# This file is an inline copy of the job in
-#   thalovant/skill-index/.github/workflows/release-skill.yml@bc7ea293ca84b3f1e381cc2e8add3ba11681d660
-# with the workflow_call inputs replaced by their defaults. Keep it in sync with
-# that file: a change to the shared workflow has to be copied here by hand.
+# private reusable workflow, so the release job Thalovant's private skills
+# share cannot be referenced from here. This file is an inline copy of that
+# job (as of its revision bc7ea293) with its inputs replaced by their
+# defaults. Keep it in sync by hand when the shared job changes.
 #
 # Pushing a vX.Y.Z tag (or dispatching with one) runs this skill's test suite
 # and the fleet intent-collision check, builds the wheel at that tag, checks the
 # tag equals the wheel's version, and hands the wheel to the Thalovant API,
-# which files it in thalovant/skill-index (wheels/<package>/, immutable),
-# regenerates index.html, and records the version on the marketplace skill.
-# The one secret, from this repository or the organisation
-# (skill-index/docs/SETUP.md):
-#   THALOVANT_RELEASE_TOKEN  API token with hubs:read + hubs:write
+# which files it in the skill index (immutable), regenerates the index page,
+# and records the version on the marketplace skill.
+# The one secret, from this repository or the organisation:
+#   THALOVANT_RELEASE_TOKEN  API token allowed to publish skill releases
 #
 # The channel follows the tag: a PEP 440 pre-release (v1.2.3a1, b2, rc1, .dev)
 # publishes to alpha, a final version to stable.
@@ -46,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${THALOVANT_RELEASE_TOKEN}" ]; then
-            echo "::error::THALOVANT_RELEASE_TOKEN is empty. It must reach this repository as a repository or organisation secret; see docs/SETUP.md in thalovant/skill-index."
+            echo "::error::THALOVANT_RELEASE_TOKEN is empty. It must reach this repository as a repository or organisation secret."
             exit 1
           fi
           case "${RELEASE_TAG}" in
@@ -261,7 +259,7 @@ jobs:
 
           def warn_not_in_marketplace(detail):
               print(f"::warning::{package} {version} was built but not published: {detail}")
-              print("Add the skill to the marketplace (catalog/catalog.yaml in thalovant-api, or "
+              print("Add the skill to the marketplace catalog (or "
                     f"POST {api}/v1/marketplace/skills), then publish the wheel by hand:")
               print(curl_for("<marketplace_skill_id>"))
 
